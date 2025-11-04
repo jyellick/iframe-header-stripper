@@ -1,4 +1,4 @@
-module github.com/jyellick/cookieproxy
+module github.com/jyellick/iframe-header-stripper
 
 go 1.18
 

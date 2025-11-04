@@ -9,11 +9,11 @@ RUN go build .
 
 FROM alpine:${ALPINE_VERSION}
 RUN apk add --no-cache ca-certificates
-RUN addgroup -g 1000 cookieproxy
-RUN adduser -u 1000 -G cookieproxy -H -D -h /app cookieproxy
+RUN addgroup -g 1000 iframe-header-stripper
+RUN adduser -u 1000 -G iframe-header-stripper -H -D -h /app iframe-header-stripper
 USER 1000:1000
 EXPOSE 8080
 WORKDIR /app
-ENTRYPOINT ["/app/cookieproxy"]
+ENTRYPOINT ["/app/iframe-header-stripper"]
 
-COPY --from=builder --chown=cookieproxy:cookieproxy /build/cookieproxy .
+COPY --from=builder --chown=iframe-header-stripper:iframe-header-stripper /build/iframe-header-stripper .

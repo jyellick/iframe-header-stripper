@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-CookieProxy is a reverse proxy specifically designed to strip security headers from DakBoard's website to enable iframe embedding in CastDeck (a Chromecast app). The proxy modifies HTTP responses to remove X-Frame-Options and Content-Security-Policy headers that prevent iframe embedding.
+iframe-header-stripper is a reverse proxy specifically designed to strip security headers from DakBoard's website to enable iframe embedding in CastDeck (a Chromecast app). The proxy modifies HTTP responses to remove X-Frame-Options and Content-Security-Policy headers that prevent iframe embedding.
 
 ## Architecture
 
@@ -40,12 +40,12 @@ COOKIEPROXY_LISTEN_ADDR="127.0.0.1:3000" go run main.go
 
 Build Docker image:
 ```bash
-docker build -t cookieproxy .
+docker build -t iframe-header-stripper .
 ```
 
 Run Docker container:
 ```bash
-docker run -p 8080:8080 cookieproxy
+docker run -p 8080:8080 iframe-header-stripper
 ```
 
 ## Configuration
@@ -84,4 +84,4 @@ Test locally (requires Node.js and Wrangler):
 wrangler dev
 ```
 
-The worker will be available at `https://cookieproxy.<your-subdomain>.workers.dev` after deployment. To use a custom domain, configure routes in `wrangler.toml` and ensure the domain is added to your Cloudflare account.
+The worker will be available at `https://iframe-header-stripper.<your-subdomain>.workers.dev` after deployment. To use a custom domain, configure routes in `wrangler.toml` and ensure the domain is added to your Cloudflare account.

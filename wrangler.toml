@@ -1,4 +1,4 @@
-name = "cookieproxy"
+name = "iframe-header-stripper"
 main = "worker.js"
 compatibility_date = "2024-01-01"
 
@@ -9,4 +9,4 @@ compatibility_date = "2024-01-01"
 # ]
 
 # For development, the worker will be available at:
-# https://cookieproxy.<your-subdomain>.workers.dev
+# https://iframe-header-stripper.<your-subdomain>.workers.dev
