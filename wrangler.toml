@@ -1,0 +1,12 @@
+name = "cookieproxy"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Workers can be deployed to custom domains or *.workers.dev subdomains
+# Uncomment and configure routes if using a custom domain:
+# routes = [
+#   { pattern = "proxy.yourdomain.com/*", zone_name = "yourdomain.com" }
+# ]
+
+# For development, the worker will be available at:
+# https://cookieproxy.<your-subdomain>.workers.dev
